@@ -20,6 +20,12 @@ const navItems = [
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="zh-CN">
+      <head>
+        <script
+          async
+          src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"
+        />
+      </head>
       <body className="min-h-screen flex flex-col">
         <header className="border-b border-border bg-white sticky top-0 z-20">
           <nav className="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
