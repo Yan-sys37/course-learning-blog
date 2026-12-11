@@ -2,25 +2,50 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #1e293b;
+  --muted: #f8fafc;
+  --border: #e2e8f0;
+  --primary: #4f46e5;
+  --primary-dark: #4338ca;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-dark);
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
 }
+
+/* Markdown 正文排版 */
+.markdown {
+  line-height: 1.85;
+  color: #334155;
+  word-break: break-word;
+}
+.markdown h1 { font-size: 1.75rem; font-weight: 700; margin: 2rem 0 1rem; color: #0f172a; }
+.markdown h2 { font-size: 1.35rem; font-weight: 700; margin: 1.75rem 0 0.75rem; color: #0f172a; border-bottom: 1px solid var(--border); padding-bottom: .4rem; }
+.markdown h3 { font-size: 1.1rem; font-weight: 600; margin: 1.4rem 0 .6rem; color: #0f172a; }
+.markdown p { margin: 1rem 0; }
+.markdown ul, .markdown ol { margin: 1rem 0; padding-left: 1.6rem; }
+.markdown ul { list-style: disc; }
+.markdown ol { list-style: decimal; }
+.markdown li { margin: .4rem 0; }
+.markdown a { color: var(--primary); text-decoration: underline; }
+.markdown blockquote { border-left: 4px solid var(--primary); background: #eef2ff; padding: .75rem 1rem; margin: 1.25rem 0; color: #3730a3; border-radius: 0 .5rem .5rem 0; }
+.markdown code { background: #f1f5f9; padding: .15rem .4rem; border-radius: .25rem; font-size: .9em; font-family: var(--font-mono); }
+.markdown pre { background: #0f172a; color: #e2e8f0; padding: 1rem; border-radius: .6rem; overflow-x: auto; margin: 1.25rem 0; }
+.markdown pre code { background: transparent; padding: 0; color: inherit; }
+.markdown table { width: 100%; border-collapse: collapse; margin: 1.25rem 0; font-size: .95rem; }
+.markdown th, .markdown td { border: 1px solid var(--border); padding: .5rem .7rem; text-align: left; }
+.markdown th { background: var(--muted); font-weight: 600; }
+.markdown hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
