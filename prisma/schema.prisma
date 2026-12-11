@@ -1,0 +1,68 @@
+// 课程学习展示站数据模型
+// 参照讲义 3.6 Prisma 建模与作业 1 骨架 examples/fullstack-app
+// SQLite 零配置起步，本地开发无需额外数据库服务
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+/// 博主账号（后台登录使用；密码在登录时与环境变量比对，此表仅保存用户名）
+model User {
+  id        Int      @id @default(autoincrement())
+  username  String   @unique
+  createdAt DateTime @default(now())
+}
+
+/// 文章：草稿/发布两种状态，与分类多对一、与标签多对多
+model Post {
+  id          Int       @id @default(autoincrement())
+  title       String
+  slug        String    @unique
+  excerpt     String
+  content     String
+  cover       String?
+  status      String    @default("draft") // draft | published
+  views       Int       @default(0)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  publishedAt DateTime?
+  categoryId  Int?
+  category    Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  tags        Tag[]
+  comments    Comment[]
+
+  @@index([status, publishedAt])
+}
+
+/// 分类：与文章一对多
+model Category {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  slug      String   @unique
+  createdAt DateTime @default(now())
+  posts     Post[]
+}
+
+/// 标签：与文章多对多（Prisma 隐式关系表）
+model Tag {
+  id    Int    @id @default(autoincrement())
+  name  String @unique
+  posts Post[]
+}
+
+/// 评论：直接显示，关联文章
+model Comment {
+  id        Int      @id @default(autoincrement())
+  postId    Int
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  author    String
+  content   String
+  createdAt DateTime @default(now())
+
+  @@index([postId, createdAt])
+}
