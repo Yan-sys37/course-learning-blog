@@ -26,10 +26,12 @@ if (r.status !== 0) {
 }
 
 // 3. 启动 Next.js，监听 0.0.0.0 与指定端口
-console.log("[start] 启动 Next.js 服务…");
+// 部署沙箱不会上传 .next 构建产物，next start 无法直接运行；
+// 改用 dev 模式按需编译，省去安装阶段的 npm run build，避免部署超时。
+console.log("[start] 启动 Next.js 服务（dev 模式，按需编译）…");
 const server = spawn(
   "npx",
-  ["next", "start", "-H", "0.0.0.0", "-p", String(port)],
+  ["next", "dev", "-H", "0.0.0.0", "-p", String(port)],
   { stdio: "inherit", shell: true, env: process.env },
 );
 
