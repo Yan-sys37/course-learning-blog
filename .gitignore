@@ -44,3 +44,6 @@ next-env.d.ts
 # prisma sqlite database
 /prisma/*.db
 /prisma/*.db-journal
+
+# workbuddy 工作记忆（非项目源码）
+/.workbuddy/
