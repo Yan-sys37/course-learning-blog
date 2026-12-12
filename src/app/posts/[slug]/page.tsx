@@ -6,7 +6,6 @@ import remarkGfm from "remark-gfm";
 import type { ReactNode } from "react";
 import { prisma } from "@/lib/prisma";
 import { addComment } from "@/app/actions";
-import CommentForm from "@/components/CommentForm";
 
 function formatDate(d: Date) {
   return new Intl.DateTimeFormat("zh-CN", {
@@ -222,7 +221,35 @@ export default async function PostPage({ params }: { params: Params }) {
 
             <div className="border border-border rounded-xl p-5">
               <h3 className="font-medium mb-4">发表评论</h3>
-              <CommentForm postId={post.id} slug={post.slug} action={addComment} />
+              {/* 直接把 Server Action 绑定到 form：Next.js 会渲染带隐藏 $ACTION_ID 字段的原生表单，
+                  即使客户端 JS 未加载也能提交（渐进增强），比纯客户端包装更稳健。 */}
+              <form action={addComment} className="space-y-3">
+                <input type="hidden" name="postId" value={post.id} />
+                <input type="hidden" name="slug" value={post.slug} />
+                <input
+                  name="author"
+                  required
+                  maxLength={40}
+                  placeholder="你的昵称"
+                  className="w-full px-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/40"
+                />
+                <textarea
+                  name="content"
+                  required
+                  maxLength={500}
+                  rows={4}
+                  placeholder="写下你的想法…（最多 500 字）"
+                  className="w-full px-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/40 resize-y"
+                />
+                <div className="flex justify-end">
+                  <button
+                    type="submit"
+                    className="px-5 py-2 bg-primary text-white rounded-lg hover:bg-primary-dark transition-colors"
+                  >
+                    发表评论
+                  </button>
+                </div>
+              </form>
             </div>
           </section>
         </article>
